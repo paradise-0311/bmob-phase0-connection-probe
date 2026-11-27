@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.codenow.cn; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Bmob 连通性探针</title>
+  <link rel="stylesheet" href="./probe.css">
+  <script src="./probe.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Bmob 连通性探针</h1>
+      <p>使用独立测试应用和合成数据，核查浏览器到 Bmob 的请求链路。</p>
+    </header>
+
+    <form id="credentials-form" autocomplete="off">
+      <fieldset id="controls">
+        <legend>测试应用凭据</legend>
+        <div class="fields">
+          <label for="application-id">Application ID
+            <input id="application-id" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" required maxlength="200" aria-describedby="credential-note">
+          </label>
+          <label for="rest-key">REST API Key
+            <input id="rest-key" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" required maxlength="200" aria-describedby="credential-note">
+          </label>
+        </div>
+        <p id="credential-note" class="note">凭据只用于当前页面内的请求。固定目标：<code>https://api.codenow.cn</code>。</p>
+        <div class="actions">
+          <button id="timestamp-button" type="button">测试服务器时间</button>
+          <button id="calculate-button" type="button">测试合成均分 81</button>
+          <button id="concurrent-button" type="button">测试 8 路并发纯计算</button>
+          <button id="clear-button" type="button" class="secondary">清空输入与结果</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <section aria-labelledby="results-heading">
+      <div class="results-title">
+        <h2 id="results-heading">请求结果</h2>
+        <p id="status" role="status" aria-live="polite">尚未发起请求。</p>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="请求结果表，可横向滚动">
+        <table>
+          <thead><tr><th scope="col">序号</th><th scope="col">项目</th><th scope="col">HTTP</th><th scope="col">耗时</th><th scope="col">断言</th><th scope="col">异常名称</th></tr></thead>
+          <tbody id="results"><tr id="empty-row"><td colspan="6">点击上方按钮开始测试。</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">计算样本固定为 3 名合成评委的 80、81、82 分。8 路测试仅核查并发 HTTP 请求与纯计算。</p>
+      <p class="note">本页不验证正式评分存储、抽签事务、真实用户权限或国内各网络环境的稳定性。请求异常仅显示错误名称，原因需另行核查。</p>
+    </section>
+  </main>
+</body>
+</html>
